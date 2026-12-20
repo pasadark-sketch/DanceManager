@@ -1,16 +1,14 @@
-﻿import { BrowserRouter, Routes, Route } from 'react-router-dom';
+﻿import { BrowserRouter, Routes, Route, Link } from 'react-router-dom';
+import { Dashboard } from './pages/Dashboard';
 
 function App() {
   return (
     <BrowserRouter>
+      <nav style={{ padding: '10px', borderBottom: '1px solid #ccc' }}>
+        <Link to='/'>Главная</Link>
+      </nav>
       <Routes>
-        <Route path='/' element={<h1>Dashboard</h1>} />
-        <Route path='/records' element={<h1>Список заявок</h1>} />
-        <Route path='/records/:id' element={<h1>Детальная</h1>} />
-        <Route path='/records/new' element={<h1>Создание</h1>} />
-        <Route path='/records/:id/edit' element={<h1>Редактирование</h1>} />
-        <Route path='/analytics' element={<h1>Аналитика</h1>} />
-        <Route path='/attendance' element={<h1>Посещаемость</h1>} />
+        <Route path='/' element={<Dashboard />} />
       </Routes>
     </BrowserRouter>
   );
