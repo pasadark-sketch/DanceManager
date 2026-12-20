@@ -1,4 +1,4 @@
-﻿import { useState, useEffect } from 'react';
+﻿import React, { useState, useEffect } from 'react';
 import { getRecordsMock, Record } from '../mocks/recordsMock';
 
 export const Dashboard = () => {
@@ -17,8 +17,6 @@ export const Dashboard = () => {
   return (
     <div style={{ padding: '20px' }}>
       <h1>DanceManager Pro</h1>
-      <p>Система управления записями школы танцев</p>
-      
       <h2>Активные записи</h2>
       <table border={1} style={{ width: '100%', borderCollapse: 'collapse' }}>
         <thead>
@@ -26,7 +24,7 @@ export const Dashboard = () => {
             <th>ФИО</th>
             <th>Курс</th>
             <th>Уровень</th>
-            <th>Статус оплаты</th>
+            <th>Статус</th>
           </tr>
         </thead>
         <tbody>

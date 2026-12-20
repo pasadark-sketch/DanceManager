@@ -1,4 +1,5 @@
-﻿import { BrowserRouter, Routes, Route, Link } from 'react-router-dom';
+﻿import React from 'react';
+import { BrowserRouter, Routes, Route, Link } from 'react-router-dom';
 import { Dashboard } from './pages/Dashboard';
 
 function App() {
