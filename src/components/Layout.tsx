@@ -3,70 +3,38 @@ import { Outlet, NavLink } from 'react-router-dom';
 
 export const Layout = () => {
   const linkStyle = ({ isActive }: { isActive: boolean }) => ({
-    padding: '8px 16px',
-    borderRadius: '8px',
+    padding: '10px 20px',
+    borderRadius: '12px',
     textDecoration: 'none',
-    fontWeight: '500',
+    fontWeight: '600',
     fontSize: '14px',
-    color: isActive ? '#ffffff' : '#475569',
-    backgroundColor: isActive ? '#4f46e5' : 'transparent',
-    transition: 'all 0.2s',
+    color: isActive ? '#fff' : '#64748b',
+    background: isActive ? 'linear-gradient(135deg, #6366f1, #a855f7)' : 'transparent',
+    transition: 'all 0.3s ease',
+    boxShadow: isActive ? '0 4px 12px rgba(99, 102, 241, 0.3)' : 'none'
   });
 
   return (
-    <div style={{ minHeight: '100vh', display: 'flex', flexDirection: 'column', backgroundColor: '#f8fafc' }}>
-      {/* Навигационная панель */}
-      <header style={{
-        backgroundColor: '#ffffff',
-        borderBottom: '1px solid #e2e8f0',
-        padding: '0 32px',
-        height: '70px',
-        display: 'flex',
+    <div style={{ minHeight: '100vh', background: '#f8fafc' }}>
+      <header style={{ 
+        padding: '20px 40px', 
+        display: 'flex', 
+        justifyContent: 'space-between', 
         alignItems: 'center',
-        justifyContent: 'space-between',
-        position: 'sticky',
-        top: 0,
-        zIndex: 100,
-        boxShadow: '0 1px 3px 0 rgba(0, 0, 0, 0.05)'
+        background: '#fff',
+        borderBottom: '1px solid #e2e8f0'
       }}>
-        <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
-          <div style={{
-            width: '40px',
-            height: '40px',
-            borderRadius: '10px',
-            background: 'linear-gradient(135deg, #4f46e5 0%, #7c3aed 100%)',
-            display: 'flex',
-            alignItems: 'center',
-            justifyContent: 'center',
-            color: '#fff',
-            fontWeight: 'bold',
-            fontSize: '20px',
-            boxShadow: '0 4px 10px rgba(79, 70, 229, 0.3)'
-          }}>
-            💃
-          </div>
-          <span style={{ fontSize: '20px', fontWeight: 'bold', background: 'linear-gradient(135deg, #4f46e5 0%, #7c3aed 100%)', WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent' }}>
-            DanceManager Pro
-          </span>
-        </div>
-
-        <nav style={{ display: 'flex', gap: '8px' }}>
+        <h2 style={{ margin: 0, fontSize: '24px', letterSpacing: '-0.5px' }}>✨ DanceManager <span style={{ color: '#6366f1' }}>Pro</span></h2>
+        <nav style={{ display: 'flex', gap: '10px' }}>
           <NavLink to="/" style={linkStyle}>Главная</NavLink>
           <NavLink to="/records" style={linkStyle}>Заявки</NavLink>
           <NavLink to="/analytics" style={linkStyle}>Аналитика</NavLink>
           <NavLink to="/attendance" style={linkStyle}>Посещаемость</NavLink>
         </nav>
       </header>
-
-      {/* Основной контент */}
-      <main style={{ flex: 1, padding: '32px', maxWidth: '1280px', width: '100%', margin: '0 auto' }}>
+      <main style={{ padding: '40px', maxWidth: '1400px', margin: '0 auto' }}>
         <Outlet />
       </main>
-
-      {/* Футер */}
-      <footer style={{ backgroundColor: '#ffffff', borderTop: '1px solid #e2e8f0', padding: '20px 32px', textAlign: 'center', color: '#64748b', fontSize: '13px' }}>
-        DanceManager Pro • Разработал: Теплинский Данил Алексеевич (группа ВЕБ-51)
-      </footer>
     </div>
   );
 };
