@@ -26,6 +26,11 @@
    - Реализация функционала Избранное в списке заявок на основе паттерна функционального обновления без дублирования записей.
    - Отчет: [docs/lecture-04-report.md](docs/lecture-04-report.md)
 
+5. **Лекция и Практика №5 — Работа с API и AbortController**
+   - Реализация асинхронных запросов (fetch) с обработкой состояний загрузки, ошибок и отмены устаревших запросов через AbortController.
+   - Отчет по API: [docs/lecture-05-report.md](docs/lecture-05-report.md)
+   - Отчет по AbortController: [docs/practice-05-abort-report.md](docs/practice-05-abort-report.md)
+
 ---
 
 ## Стек технологий
