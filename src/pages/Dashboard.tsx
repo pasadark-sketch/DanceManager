@@ -19,47 +19,98 @@ export const Dashboard = () => {
         }
       })
       .catch((err) => {
-        if (err.name !== 'AbortError' && !controller.signal.aborted) {
+        if (err.name !== 'AbortError') {
           setError('Не удалось загрузить данные с сервера');
           setIsLoading(false);
         }
       });
 
     return () => {
-      controller.abort(); // Отмена запроса при размонтировании или повторном запросе
+      controller.abort();
     };
   }, []);
 
-  if (isLoading) return <div style={{ padding: '20px' }}>⏳ Загрузка данных с сервера (AbortController активен)...</div>;
-  if (error) return <div style={{ padding: '20px', color: 'red' }}>❌ Ошибка: {error}</div>;
+  if (isLoading) return (
+    <div style={{ display: 'flex', justifyContent: 'center', alignItems: 'center', height: '50vh', fontSize: '18px', color: '#4f46e5', fontWeight: '500' }}>
+      ⏳ Загрузка данных системы...
+    </div>
+  );
+
+  if (error) return (
+    <div style={{ padding: '20px', background: '#fee2e2', color: '#991b1b', borderRadius: '8px', border: '1px solid #fecaca' }}>
+      ❌ Ошибка: {error}
+    </div>
+  );
+
+  const paidCount = records.filter(r => r.paymentStatus).length;
+  const pendingCount = records.length - paidCount;
 
   return (
-    <div style={{ padding: '20px' }}>
-      <h1>Dashboard (API + AbortController)</h1>
-      <p>Запросы защищены от гонки данных при помощи AbortController.</p>
-      
-      <table border={1} style={{ width: '100%', borderCollapse: 'collapse', marginTop: '10px' }}>
-        <thead>
-          <tr style={{ background: '#f4f4f4' }}>
-            <th>ФИО</th>
-            <th>Телефон</th>
-            <th>Курс</th>
-            <th>Уровень</th>
-            <th>Статус</th>
-          </tr>
-        </thead>
-        <tbody>
-          {records.map((rec) => (
-            <tr key={rec.id}>
-              <td>{rec.fio}</td>
-              <td>{rec.phone}</td>
-              <td>{rec.course}</td>
-              <td>{rec.level}</td>
-              <td>{rec.paymentStatus ? '✅ Оплачено' : '⏳ Ожидает'}</td>
+    <div>
+      <div style={{ marginBottom: '30px' }}>
+        <h1 style={{ margin: '0 0 8px 0', fontSize: '28px', color: '#0f172a' }}>Панель управления</h1>
+        <p style={{ margin: 0, color: '#64748b', fontSize: '15px' }}>Общая сводка по клиентам и асинхронным данным школы танцев.</p>
+      </div>
+
+      {/* Карточки статистики */}
+      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(240px, 1fr))', gap: '20px', marginBottom: '30px' }}>
+        <div style={{ background: '#fff', padding: '24px', borderRadius: '16px', boxShadow: '0 1px 3px rgba(0,0,0,0.05)', border: '1px solid #e2e8f0' }}>
+          <div style={{ color: '#64748b', fontSize: '14px', marginBottom: '8px' }}>Всего заявок</div>
+          <div style={{ fontSize: '32px', fontWeight: 'bold', color: '#0f172a' }}>{records.length}</div>
+        </div>
+        <div style={{ background: '#fff', padding: '24px', borderRadius: '16px', boxShadow: '0 1px 3px rgba(0,0,0,0.05)', border: '1px solid #e2e8f0' }}>
+          <div style={{ color: '#64748b', fontSize: '14px', marginBottom: '8px' }}>Оплачено</div>
+          <div style={{ fontSize: '32px', fontWeight: 'bold', color: '#16a34a' }}>{paidCount}</div>
+        </div>
+        <div style={{ background: '#fff', padding: '24px', borderRadius: '16px', boxShadow: '0 1px 3px rgba(0,0,0,0.05)', border: '1px solid #e2e8f0' }}>
+          <div style={{ color: '#64748b', fontSize: '14px', marginBottom: '8px' }}>Ожидают оплаты</div>
+          <div style={{ fontSize: '32px', fontWeight: 'bold', color: '#d97706' }}>{pendingCount}</div>
+        </div>
+      </div>
+
+      {/* Таблица */}
+      <div style={{ background: '#fff', borderRadius: '16px', boxShadow: '0 1px 3px rgba(0,0,0,0.05)', border: '1px solid #e2e8f0', overflow: 'hidden' }}>
+        <div style={{ padding: '20px 24px', borderBottom: '1px solid #e2e8f0', fontSize: '18px', fontWeight: 'bold', color: '#0f172a' }}>
+          Последние заявки (API Fetch)
+        </div>
+        <table style={{ width: '100%', borderCollapse: 'collapse', textAlign: 'left' }}>
+          <thead>
+            <tr style={{ background: '#f8fafc', borderBottom: '1px solid #e2e8f0', color: '#475569', fontSize: '13px', textTransform: 'uppercase', letterSpacing: '0.05em' }}>
+              <th style={{ padding: '16px 24px' }}>ФИО</th>
+              <th style={{ padding: '16px 24px' }}>Телефон</th>
+              <th style={{ padding: '16px 24px' }}>Курс</th>
+              <th style={{ padding: '16px 24px' }}>Уровень</th>
+              <th style={{ padding: '16px 24px' }}>Статус</th>
             </tr>
-          ))}
-        </tbody>
-      </table>
+          </thead>
+          <tbody>
+            {records.map((rec, index) => (
+              <tr key={rec.id} style={{ borderBottom: index === records.length - 1 ? 'none' : '1px solid #e2e8f0', transition: 'background 0.2s' }}>
+                <td style={{ padding: '16px 24px', fontWeight: '500', color: '#0f172a' }}>{rec.fio}</td>
+                <td style={{ padding: '16px 24px', color: '#64748b' }}>{rec.phone}</td>
+                <td style={{ padding: '16px 24px' }}>
+                  <span style={{ padding: '4px 10px', borderRadius: '20px', background: '#e0e7ff', color: '#3730a3', fontSize: '12px', fontWeight: '500' }}>
+                    {rec.course}
+                  </span>
+                </td>
+                <td style={{ padding: '16px 24px', color: '#475569' }}>{rec.level}</td>
+                <td style={{ padding: '16px 24px' }}>
+                  <span style={{
+                    padding: '4px 12px',
+                    borderRadius: '20px',
+                    fontSize: '12px',
+                    fontWeight: '500',
+                    backgroundColor: rec.paymentStatus ? '#dcfce7' : '#fef3c7',
+                    color: rec.paymentStatus ? '#166534' : '#92400e',
+                  }}>
+                    {rec.paymentStatus ? '✅ Оплачено' : '⏳ Ожидает'}
+                  </span>
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
     </div>
   );
 };
