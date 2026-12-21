@@ -1,4 +1,4 @@
-﻿import React, { useState } from 'react';
+import React, { useState } from 'react';
 import { recordsMock, Record } from '../mocks/recordsMock';
 
 export const Records = () => {
@@ -12,18 +12,18 @@ export const Records = () => {
   return (
     <div>
       <div style={{ marginBottom: '30px' }}>
-        <h1 style={{ margin: '0 0 8px 0', fontSize: '28px', color: '#0f172a' }}>Список всех заявок</h1>
-        <p style={{ margin: 0, color: '#64748b', fontSize: '15px' }}>Управление заявками учеников и добавление в избранное без дублирования.</p>
+        <h1 style={{ margin: '0 0 8px 0', fontSize: '28px', color: '#f1f5f9' }}>Список всех заявок</h1>
+        <p style={{ margin: 0, color: '#94a3b8', fontSize: '15px' }}>Управление заявками учеников и добавление в избранное без дублирования.</p>
       </div>
 
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(300px, 1fr))', gap: '20px' }}>
         {records.map(rec => {
           const isFav = favoriteIds.includes(rec.id);
           return (
-            <div key={rec.id} style={{ background: '#fff', borderRadius: '16px', padding: '24px', boxShadow: '0 1px 3px rgba(0,0,0,0.05)', border: '1px solid #e2e8f0', display: 'flex', flexDirection: 'column', justifyContent: 'space-between' }}>
+            <div key={rec.id} style={{ background: '#1e293b', borderRadius: '16px', padding: '24px', boxShadow: '0 1px 3px rgba(0,0,0,0.05)', border: '1px solid #334155', display: 'flex', flexDirection: 'column', justifyContent: 'space-between' }}>
               <div>
                 <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', marginBottom: '12px' }}>
-                  <h3 style={{ margin: 0, fontSize: '18px', color: '#0f172a' }}>{rec.fio}</h3>
+                  <h3 style={{ margin: 0, fontSize: '18px', color: '#f1f5f9' }}>{rec.fio}</h3>
                   <button
                     onClick={() => toggleFavorite(rec.id)}
                     style={{ background: 'none', border: 'none', fontSize: '20px', cursor: 'pointer' }}
@@ -32,7 +32,7 @@ export const Records = () => {
                     {isFav ? '❤️' : '🤍'}
                   </button>
                 </div>
-                <p style={{ margin: '4px 0', color: '#64748b', fontSize: '14px' }}>📞 {rec.phone}</p>
+                <p style={{ margin: '4px 0', color: '#94a3b8', fontSize: '14px' }}>📞 {rec.phone}</p>
                 <div style={{ display: 'flex', gap: '8px', marginTop: '12px' }}>
                   <span style={{ padding: '4px 10px', borderRadius: '20px', background: '#e0e7ff', color: '#3730a3', fontSize: '12px', fontWeight: '500' }}>
                     {rec.course}

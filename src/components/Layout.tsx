@@ -1,4 +1,4 @@
-﻿import React from 'react';
+import React from 'react';
 import { Outlet, NavLink } from 'react-router-dom';
 
 export const Layout = () => {
@@ -22,7 +22,7 @@ export const Layout = () => {
         justifyContent: 'space-between', 
         alignItems: 'center',
         background: '#fff',
-        borderBottom: '1px solid #e2e8f0'
+        borderBottom: '1px solid #1e293b'
       }}>
         <h2 style={{ margin: 0, fontSize: '24px', letterSpacing: '-0.5px' }}>✨ DanceManager <span style={{ color: '#6366f1' }}>Pro</span></h2>
         <nav style={{ display: 'flex', gap: '10px' }}>
