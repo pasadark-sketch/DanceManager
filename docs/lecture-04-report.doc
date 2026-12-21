@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<style>
+    body { font-family: 'Arial', sans-serif; line-height: 1.5; color: #333; margin: 40px; }
+    .header { display: flex; justify-content: space-between; font-size: 10pt; color: #666; border-bottom: 1px solid #ccc; padding-bottom: 5px; margin-bottom: 20px; }
+    h1 { text-align: center; font-size: 22pt; color: #1e3a8a; margin-top: 30px; }
+    h2 { font-size: 16pt; color: #1e3a8a; border-left: 5px solid #1e3a8a; padding-left: 10px; margin-top: 25px; }
+    h3 { font-size: 13pt; color: #1e40af; margin-top: 15px; }
+    .author-info { text-align: center; font-size: 13pt; margin-bottom: 30px; font-weight: bold; color: #0f172a; }
+    table { width: 100%; border-collapse: collapse; margin: 20px 0; }
+    th, td { border: 1px solid #cbd5e1; padding: 10px; text-align: left; font-size: 11pt; }
+    th { background-color: #f1f5f9; color: #0f172a; }
+    ul { margin-bottom: 20px; }
+    li { margin-bottom: 5px; }
+    code { background: #f1f5f9; padding: 2px 4px; border-radius: 4px; font-family: monospace; }
+</style>
+</head>
+<body>
+    <div class="header">
+        <span>REACT FRONTEND COURSE</span>
+        <span>ЛЕКЦИЯ №4</span>
+    </div>
+    
+    <h1>Отчёт по лекции №4</h1>
+    <div class="author-info">Автор: Теплинский Данил Алексеевич, группа ВЕБ-51</div>
+    
+    <h2>Паттерны состояния: Добавление без повторов</h2>
+<p>На странице списка заявок (<code>/records</code>) реализован функционал добавления записей в избранное.</p>
+<p><b>Примененный паттерн:</b></p>
+<pre><code>setFavoriteIds(prev => prev.includes(id) ? prev : [...prev, id]);</code></pre>
+<p>Это гарантирует защиту от дублирования идентификаторов в массиве избранного и корректное функциональное обновление состояния в React.</p>
+</body>
+</html>

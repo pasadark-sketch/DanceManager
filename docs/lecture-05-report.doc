@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<style>
+    body { font-family: 'Arial', sans-serif; line-height: 1.5; color: #333; margin: 40px; }
+    .header { display: flex; justify-content: space-between; font-size: 10pt; color: #666; border-bottom: 1px solid #ccc; padding-bottom: 5px; margin-bottom: 20px; }
+    h1 { text-align: center; font-size: 22pt; color: #1e3a8a; margin-top: 30px; }
+    h2 { font-size: 16pt; color: #1e3a8a; border-left: 5px solid #1e3a8a; padding-left: 10px; margin-top: 25px; }
+    h3 { font-size: 13pt; color: #1e40af; margin-top: 15px; }
+    .author-info { text-align: center; font-size: 13pt; margin-bottom: 30px; font-weight: bold; color: #0f172a; }
+    table { width: 100%; border-collapse: collapse; margin: 20px 0; }
+    th, td { border: 1px solid #cbd5e1; padding: 10px; text-align: left; font-size: 11pt; }
+    th { background-color: #f1f5f9; color: #0f172a; }
+    ul { margin-bottom: 20px; }
+    li { margin-bottom: 5px; }
+    code { background: #f1f5f9; padding: 2px 4px; border-radius: 4px; font-family: monospace; }
+</style>
+</head>
+<body>
+    <div class="header">
+        <span>REACT FRONTEND COURSE</span>
+        <span>ЛЕКЦИЯ №5</span>
+    </div>
+    
+    <h1>Отчёт по лекции и практике №5</h1>
+    <div class="author-info">Автор: Теплинский Данил Алексеевич, группа ВЕБ-51</div>
+    
+    <h2>Работа с API и AbortController</h2>
+<h3>1. Интеграция Fetch API</h3>
+<p>Создан модуль <code>src/services/api.ts</code> для выполнения асинхронных запросов к серверу с обработкой сетевых ошибок и состояний загрузки.</p>
+<h3>2. Отмена устаревших запросов</h3>
+<p>В хуке <code>useEffect</code> компонента Dashboard реализован <code>AbortController</code>, который отменяет предыдущие активные запросы при размонтировании компонента или быстром переключении страниц (защита от гонки данных).</p>
+</body>
+</html>

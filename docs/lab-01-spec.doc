@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<style>
+    body { font-family: 'Arial', sans-serif; line-height: 1.5; color: #333; margin: 40px; }
+    .header { display: flex; justify-content: space-between; font-size: 10pt; color: #666; border-bottom: 1px solid #ccc; padding-bottom: 5px; margin-bottom: 20px; }
+    h1 { text-align: center; font-size: 22pt; color: #1e3a8a; margin-top: 30px; }
+    h2 { font-size: 16pt; color: #1e3a8a; border-left: 5px solid #1e3a8a; padding-left: 10px; margin-top: 25px; }
+    h3 { font-size: 13pt; color: #1e40af; margin-top: 15px; }
+    .author-info { text-align: center; font-size: 13pt; margin-bottom: 30px; font-weight: bold; color: #0f172a; }
+    table { width: 100%; border-collapse: collapse; margin: 20px 0; }
+    th, td { border: 1px solid #cbd5e1; padding: 10px; text-align: left; font-size: 11pt; }
+    th { background-color: #f1f5f9; color: #0f172a; }
+    ul { margin-bottom: 20px; }
+    li { margin-bottom: 5px; }
+    code { background: #f1f5f9; padding: 2px 4px; border-radius: 4px; font-family: monospace; }
+</style>
+</head>
+<body>
+    <div class="header">
+        <span>REACT FRONTEND COURSE</span>
+        <span>ОТЧЁТ ПО ЛР №1</span>
+    </div>
+    
+    <h1>Отчёт по лабораторной работе №1</h1>
+    <div class="author-info">Автор: Теплинский Данил Алексеевич, группа ВЕБ-51</div>
+    
+    <h2>Проект «DanceManager»</h2>
+<p><b>Тема проекта:</b> автоматизация учета заявок и посещаемости в школе танцев.<br>
+<b>Репозиторий:</b> https://github.com/pasadark-sketch/DanceManager</p>
+
+<h2>1. Цель работы</h2>
+<p>Выбрать прикладную тему, определить требования к будущему React-приложению и создать его начальную рабочую версию.</p>
+
+<h2>2. Идея проекта</h2>
+<p>«DanceManager» — учебное web-приложение для администраторов школ танцев, которое помогает отслеживать новые заявки, направления и статус оплаты курсов.</p>
+
+<h2>3. Пользовательская проблема</h2>
+<p>Администраторы часто теряют контакты новых учеников в мессенджерах. Приложение должно стать единой точкой входа для всех входящих заявок.</p>
+
+<h2>4. Основная сущность</h2>
+<p>Основная сущность проекта - <code>Record</code>, то есть одна заявка на обучение.</p>
+<table>
+    <tr><th>Поле</th><th>Тип</th><th>Пример</th><th>Назначение</th></tr>
+    <tr><td>id</td><td>string</td><td>rec-01</td><td>Уникальный ID заявки</td></tr>
+    <tr><td>fio</td><td>string</td><td>Иванов Иван</td><td>ФИО клиента</td></tr>
+    <tr><td>phone</td><td>string</td><td>+79001234567</td><td>Контактный телефон</td></tr>
+    <tr><td>course</td><td>string</td><td>Hip-Hop</td><td>Выбранное направление</td></tr>
+    <tr><td>level</td><td>string</td><td>Beginner</td><td>Уровень подготовки</td></tr>
+    <tr><td>paymentStatus</td><td>boolean</td><td>true</td><td>Статус оплаты</td></tr>
+</table>
+</body>
+</html>

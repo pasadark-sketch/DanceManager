@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<style>
+    body { font-family: 'Arial', sans-serif; line-height: 1.5; color: #333; margin: 40px; }
+    .header { display: flex; justify-content: space-between; font-size: 10pt; color: #666; border-bottom: 1px solid #ccc; padding-bottom: 5px; margin-bottom: 20px; }
+    h1 { text-align: center; font-size: 22pt; color: #1e3a8a; margin-top: 30px; }
+    h2 { font-size: 16pt; color: #1e3a8a; border-left: 5px solid #1e3a8a; padding-left: 10px; margin-top: 25px; }
+    h3 { font-size: 13pt; color: #1e40af; margin-top: 15px; }
+    .author-info { text-align: center; font-size: 13pt; margin-bottom: 30px; font-weight: bold; color: #0f172a; }
+    table { width: 100%; border-collapse: collapse; margin: 20px 0; }
+    th, td { border: 1px solid #cbd5e1; padding: 10px; text-align: left; font-size: 11pt; }
+    th { background-color: #f1f5f9; color: #0f172a; }
+    ul { margin-bottom: 20px; }
+    li { margin-bottom: 5px; }
+    code { background: #f1f5f9; padding: 2px 4px; border-radius: 4px; font-family: monospace; }
+</style>
+</head>
+<body>
+    <div class="header">
+        <span>REACT FRONTEND COURSE</span>
+        <span>ОТЧЁТ ПО ЛР №2</span>
+    </div>
+    
+    <h1>Отчёт по лабораторной работе №2</h1>
+    <div class="author-info">Автор: Теплинский Данил Алексеевич, группа ВЕБ-51</div>
+    
+    <h2>5. Реализованная часть</h2>
+<h3>5.1. Начальный React-проект</h3>
+<p>Проект создан с использованием Vite и TypeScript. Используемые технологии: React, TypeScript, CSS, локальные mock-данные.</p>
+
+<h3>5.2. Mock-данные</h3>
+<p>Демонстрационный массив заявок вынесен в файл <code>src/mocks/recordsMock.ts</code>. Данные имитируют асинхронный ответ сервера.</p>
+
+<h3>5.3. Стартовый экран</h3>
+<p>В компоненте <code>Dashboard.tsx</code> реализован обзорный экран приложения:</p>
+<ul>
+    <li>Общее количество заявок;</li>
+    <li>Список последних регистраций;</li>
+    <li>Статус оплаты (цветовая индикация);</li>
+    <li>Фильтрация по курсам.</li>
+</ul>
+</body>
+</html>
